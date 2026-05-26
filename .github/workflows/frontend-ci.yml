@@ -1,0 +1,49 @@
+name: Frontend Continuous Integration
+
+on:
+  push:
+    branches: [ develop, main ]
+  pull_request:
+    branches: [ develop, main ]
+
+jobs:
+  frontend-validation:
+    runs-on: ubuntu-latest
+    
+    defaults:
+      run:
+        working-directory: ./zyvora-fronted
+    
+    steps:
+    - name: Checkout Source Code
+      uses: actions/checkout@v4
+
+    - name: Set up Node.js Environment
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: 'npm'
+        cache-dependency-path: ./zyvora-fronted/package-lock.json
+
+    - name: Install Dependencies (Strict)
+      run: npm ci 
+
+    - name: Linting Verification
+      continue-on-error: true
+      run: npm run lint --if-present
+
+    - name: Build Verification (Production Emulation)
+      env:
+        VITE_API_URL: http://localhost:5000
+      run: npm run build
+
+  # ⚠️ Fíjate cómo deploy-staging está alineado exactamente con frontend-validation
+  deploy-staging:
+    name: Deploy to Vercel (Staging)
+    needs: frontend-validation
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/develop' && github.event_name == 'push'
+    steps:
+      - name: Trigger Vercel Webhook
+        continue-on-error: true
+        run: curl -s -S -X POST -d "" --max-time 10 ${{ secrets.VERCEL_DEPLOY_HOOK_STAGING }}

@@ -1,0 +1,14 @@
+.env
+reset_db.py
+seed_codes.py
+instance/zyvora.db
+# Cache y compilados de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Bases de datos locales
+*.db
+*.sqlite3
+instance/

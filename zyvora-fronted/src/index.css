@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* FONDOS Y SUPERFICIES (Light Mode) */
+    --background: 210 40% 98%; /* Ligerísimo tinte azul hielo, más elegante que el blanco puro */
+    --surface: 0 0% 100%;
+    --foreground: 235 72% 15%; /* Deep Navy del texto ZYVORA. Adiós al gris aburrido. */
+    --muted: 220 15% 46%; /* Gris azulado para textos secundarios */
+    
+    /* BORDES */
+    --border: 220 20% 90%;
+    --ring: 224 73% 46%; /* Anillo de focus accesible usando el azul de la marca */
+
+    /* BRAND COLORS (Extraídos de tu logo) */
+    --primary: 224 73% 46%; /* Vibrant Blue del anillo exterior */
+    --primary-foreground: 0 0% 100%;
+    
+    --accent: 198 74% 49%; /* Cyan de los nodos interiores */
+    --accent-foreground: 0 0% 100%;
+
+    /* SLA & ESTADOS (Ajustados para armonizar con la paleta fría) */
+    --success: 142 71% 45%; 
+    --success-bg: 143 85% 96%;
+    --warning: 38 92% 50%;
+    --warning-bg: 48 96% 89%;
+    --danger: 348 83% 47%;
+    --danger-bg: 354 95% 94%;
+    --info: 198 74% 49%; /* Usamos el Cyan corporativo como color de Info */
+    --info-bg: 198 85% 96%;
+
+    /* RADIOS ENTERPRISE */
+    --radius: 0.5rem;
+    --radius-sm: 0.375rem;
+  }
+
+  .dark {
+    /* FONDOS Y SUPERFICIES (Dark Mode) */
+    --background: 235 72% 6%; /* Fondo ultra oscuro basado en tu Navy corporativo */
+    --surface: 235 72% 10%; /* Tarjetas para generar profundidad (Elevación) */
+    --foreground: 210 40% 98%; /* Texto principal blanco/hielo */
+    --muted: 215 20% 65%;
+    
+    /* BORDES */
+    --border: 235 40% 16%;
+    --ring: 198 74% 49%; /* En modo oscuro el focus Cyan resalta mejor la accesibilidad */
+
+    /* BRAND COLORS */
+    --primary: 224 73% 56%; /* Azul principal ligeramente más claro para contraste en oscuros */
+    --primary-foreground: 0 0% 100%;
+    
+    --accent: 198 74% 55%; /* Cyan más brillante */
+    --accent-foreground: 235 72% 6%;
+
+    /* SLA & ESTADOS (Versiones Dark para los badges ITSM) */
+    --success: 142 60% 45%; 
+    --success-bg: 142 70% 12%; /* Fondos translúcidos oscuros para Badges */
+    --warning: 38 90% 50%;
+    --warning-bg: 38 80% 12%;
+    --danger: 348 80% 55%;
+    --danger-bg: 348 70% 14%;
+    --info: 198 74% 55%;
+    --info-bg: 198 70% 12%;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased transition-enterprise;
+  }
+}
+
+@layer components {
+  /* Clase maestra para todos los inputs, selects y textareas */
+  .input-enterprise {
+    @apply flex h-10 w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground 
+           placeholder:text-muted 
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-transparent
+           disabled:cursor-not-allowed disabled:opacity-50 
+           transition-enterprise shadow-sm;
+  }
+}
+
+@layer utilities {
+  .transition-enterprise {
+    /* Centralizamos la transición para no repetir duration-200 en cada componente */
+    @apply transition-colors duration-200 ease-in-out;
+  }
+  .glass-effect {
+    @apply bg-surface/80 backdrop-blur-md border border-border;
+  }
+}
+
+@keyframes shrink {
+  from { width: 100%; }
+  to { width: 0%; }
+}
